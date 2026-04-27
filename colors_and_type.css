@@ -1,0 +1,165 @@
+/* Strange Ramblings — Design System tokens
+ * Lifted from src/app.css in zerosumpain/SR-Main.
+ * Warm brutalist palette. No blues, no greys — text transparency does that job.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ——— Color: text ——— */
+  --text-primary: #1a1008;                  /* Deep coffee — body + headlines */
+  --text-secondary: #3d2e1a;                /* Warm brown — subtitles */
+  --text-muted: rgba(26, 16, 8, 0.65);      /* Muted body (RGBA of primary) */
+  --text-ghost: rgba(26, 16, 8, 0.45);      /* Tertiary / decorative */
+
+  /* ——— Color: accent ——— */
+  --accent: #c4570a;                        /* Burnt orange — the one hero */
+  --accent-hover: #a84808;                  /* Darker press/hover */
+  --accent-tint-04: rgba(196, 87, 10, 0.04);/* Hover row wash */
+  --accent-tint-08: rgba(196, 87, 10, 0.08);/* Live banner bg */
+  --accent-tint-14: rgba(196, 87, 10, 0.14);/* Live banner hover bg */
+  --accent-tint-20: rgba(196, 87, 10, 0.20);/* Live banner border */
+  --accent-tint-25: rgba(196, 87, 10, 0.25);/* Text selection */
+  --accent-tint-35: rgba(196, 87, 10, 0.35);/* Live banner hover border */
+
+  /* ——— Color: surfaces ——— */
+  --bg: #ede4d4;                            /* Warm cream — page base */
+  --bg-base: #ede4d4;                       /* Alias */
+  --bg-section: rgba(26, 16, 8, 0.04);      /* Faint section wash */
+  --surface-elevated: #e8dece;              /* Drawer / panel */
+  --surface-overlay: rgba(26, 16, 8, 0.05); /* Hover overlays */
+  --card-bg: rgba(26, 16, 8, 0.07);         /* Standard card */
+  --card-border: rgba(26, 16, 8, 0.18);     /* Card 2px border */
+  --divider: rgba(26, 16, 8, 0.08);         /* Hairline rule */
+
+  /* ——— Color: code ——— */
+  --code-bg: #1a1008;                       /* Inverted for code blocks */
+  --code-text: #ede4d4;
+  --code-border: rgba(26, 16, 8, 0.3);
+
+  /* ——— Type: families ——— */
+  --font-display: 'Archivo Black', Impact, sans-serif;
+  --font-brand: 'DM Mono', ui-monospace, monospace;   /* Brand wordmark — prompt style */
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ——— Type: scale ——— */
+  --fs-display-xl: 120px;                   /* Hero BPM numeral */
+  --fs-display-lg: 96px;
+  --fs-display-md: 64px;
+  --fs-display-sm: 32px;                    /* Brand mark hero */
+  --fs-display-xs: 20px;                    /* Section callout title */
+  --fs-body-lg: 18px;
+  --fs-body: 16px;
+  --fs-body-sm: 14px;
+  --fs-label: 11px;                         /* Mono uppercase label */
+  --fs-label-xs: 10px;
+  --fs-nav: 12px;                           /* Nav link mono */
+
+  /* ——— Layout ——— */
+  --site-nav-height: 56px;
+  --site-nav-height-mobile: 48px;
+  --radius-sharp: 2px;                      /* Nav pill, small */
+  --radius-pill: 100px;                     /* Capsules */
+  --radius-round: 4px;                      /* Small thumbnails */
+
+  /* ——— Grain ——— */
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* ——— Semantic type classes ——— */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+h1, .h1 { font-family: var(--font-display); font-weight: 900; font-size: var(--fs-display-md); text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.9; }
+h2, .h2 { font-family: var(--font-display); font-weight: 900; font-size: var(--fs-display-sm); text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; }
+h3, .h3 { font-family: var(--font-display); font-weight: 900; font-size: var(--fs-display-xs); text-transform: uppercase; letter-spacing: -0.02em; line-height: 1; }
+p, .body { font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.55; color: var(--text-primary); }
+small, .caption { font-family: var(--font-body); font-size: var(--fs-body-sm); color: var(--text-muted); }
+code, .code { font-family: var(--font-mono); font-size: var(--fs-body-sm); }
+
+/* ——— Utility elements ——— */
+.rule {
+  border: none;
+  height: 2px;
+  background: var(--text-primary);
+  opacity: 0.08;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  padding: 1.5rem;
+}
+
+.accent-strip {
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+}
+
+/* ——— Brand wordmark — prompt style ———
+ * Use .brand on a link/heading element. The orange ">" is generated.
+ * Use .brand--mono for the compact "sr" monogram.
+ * Pair with text-transform: lowercase on text content. */
+.brand {
+  font-family: var(--font-brand);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+  line-height: 1;
+  color: var(--text-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45ch;
+  transition: color 0.2s;
+}
+.brand::before {
+  content: '>';
+  color: var(--accent);
+  opacity: 0.7;
+  font-weight: 500;
+}
+.brand:hover { color: var(--accent); }
+.brand:hover::before { opacity: 1; }
+
+.brand--mono {
+  font-family: var(--font-brand);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4ch;
+  padding: 4px 10px;
+  border: 1px solid var(--card-border);
+  border-radius: 2px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.brand--mono::before {
+  content: '>';
+  color: var(--accent);
+  opacity: 0.7;
+}
+.brand--mono:hover { color: var(--accent); border-color: var(--accent); }
+
+::selection {
+  background: var(--accent-tint-25);
+  color: var(--text-primary);
+}

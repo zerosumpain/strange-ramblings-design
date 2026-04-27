@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .wrap{padding:0;box-sizing:border-box}
+  .sticky{padding:14px 24px;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px) saturate(1.1);border-bottom:1px solid var(--divider);display:flex;align-items:center;justify-content:space-between;min-height:56px;box-sizing:border-box}
+  .title{font-family:var(--font-brand);font-weight:500;font-size:22px;text-transform:lowercase;letter-spacing:-.01em;display:inline-flex;align-items:baseline;gap:.45ch}
+  .title::before{content:'>';color:var(--accent);opacity:.7}
+  nav{display:flex;gap:6px}
+  a{text-decoration:none;font-family:var(--font-mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--text-muted);padding:6px 10px;border-radius:2px}
+  a.active{background:var(--accent);color:#fff}
+  .meta{padding:10px 24px;font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.12em}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="sticky">
+    <div class="title">writing</div>
+    <nav>
+      <a>HOME</a>
+      <a class="active">WRITING</a>
+      <a>HEALTH</a>
+      <a>LIVE</a>
+      <a>JKAI</a>
+    </nav>
+  </div>
+  <div class="meta">Sticky site-nav · 56px · backdrop blur 10 · 1px divider</div>
+</div>
+</body></html>

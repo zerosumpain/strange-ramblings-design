@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .card{padding:22px 28px;box-sizing:border-box;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .d{padding:18px 22px;background:var(--card-bg);font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+  .meta{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.12em;margin-top:6px;text-align:center}
+</style></head>
+<body>
+<div class="card">
+  <div>
+    <hr class="rule" style="width:120px;margin:8px 0">
+    <div class="meta">.rule · 2px · 8% primary</div>
+  </div>
+  <div>
+    <div style="border-top:1px solid var(--divider);width:120px"></div>
+    <div class="meta">divider · 1px</div>
+  </div>
+  <div>
+    <div class="d" style="border:1px solid var(--card-border)">1PX BORDER</div>
+    <div class="meta">hairline · dividers</div>
+  </div>
+  <div>
+    <div class="d" style="border:2px solid var(--card-border)">2PX BORDER</div>
+    <div class="meta">card emphasis</div>
+  </div>
+  <div>
+    <div class="d" style="border-left:3px solid var(--accent);padding-left:16px">ACCENT STRIP · 3PX</div>
+    <div class="meta">callouts</div>
+  </div>
+</div>
+</body></html>

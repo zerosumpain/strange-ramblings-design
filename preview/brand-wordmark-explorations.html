@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Brand wordmark explorations</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Instrument+Serif:ital@0;1&family=Major+Mono+Display&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Rubik+Mono+One&family=Space+Grotesque:wght@400;500;700&family=Syne:wght@500;700;800&family=VT323&family=Zilla+Slab:wght@500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .page{padding:32px 40px;max-width:1100px;margin:0 auto}
+  .intro{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-muted);margin-bottom:8px}
+  h1.title{font-family:var(--font-display);font-weight:900;font-size:40px;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;margin:0 0 24px 0}
+  .lede{font-size:14px;color:var(--text-secondary);max-width:640px;line-height:1.6;margin:0 0 36px 0}
+
+  .row{display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--divider)}
+  .row:last-child{border-bottom:1px solid var(--divider)}
+  .specimen-pair{display:flex;align-items:baseline;gap:32px;flex-wrap:wrap}
+  .full{display:inline-flex;flex-direction:column;line-height:.95}
+  .mono{padding:4px 10px;border:1px solid var(--card-border);border-radius:2px}
+  .meta-col{font-family:var(--font-mono);font-size:10px}
+  .meta-name{font-size:11px;color:var(--text-primary);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  .meta-font{color:var(--text-muted);margin-top:4px;line-height:1.4}
+  .meta-tone{color:var(--text-ghost);margin-top:6px;font-size:9px;text-transform:uppercase;letter-spacing:.12em}
+
+  /* ---- Variants ---- */
+  /* 01 — Current (Archivo Black) */
+  .v1 .full,.v1 .mono{font-family:'Archivo Black',Impact,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+  .v1 .full{font-size:30px;line-height:.85}
+  .v1 .mono{font-size:18px}
+
+  /* 02 — Syne (geometric, slight quirk) */
+  .v2 .full,.v2 .mono{font-family:'Syne',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+  .v2 .full{font-size:30px;line-height:.95}
+  .v2 .mono{font-size:18px;letter-spacing:.02em}
+
+  /* 03 — Space Grotesque (clean technical) */
+  .v3 .full,.v3 .mono{font-family:'Space Grotesque','Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em}
+  .v3 .full{font-size:30px;line-height:.95;text-transform:lowercase}
+  .v3 .mono{font-size:18px;text-transform:lowercase}
+  .v3 .mono::after{content:'.';color:var(--accent)}
+
+  /* 04 — Fraunces editorial (display optical) */
+  .v4 .full,.v4 .mono{font-family:'Fraunces',serif;font-variation-settings:"opsz" 96,"SOFT" 0;font-weight:900;letter-spacing:-.03em}
+  .v4 .full{font-size:36px;line-height:.9;text-transform:none}
+  .v4 .full em{font-style:italic;font-weight:400;color:var(--text-secondary);font-size:.55em;display:block;letter-spacing:.02em}
+  .v4 .mono{font-size:22px;font-style:italic;font-weight:400;border:none;padding:0;color:var(--accent)}
+
+  /* 05 — Instrument Serif (refined italic) */
+  .v5 .full{font-family:'Instrument Serif',serif;font-size:42px;line-height:.95;letter-spacing:-.02em}
+  .v5 .full .a{display:block}
+  .v5 .full .b{display:block;font-style:italic;color:var(--accent)}
+  .v5 .mono{font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;border:none;padding:0;color:var(--text-primary)}
+  .v5 .mono::after{content:'.';color:var(--accent)}
+
+  /* 06 — Bricolage Grotesque (variable, friendly) */
+  .v6 .full,.v6 .mono{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.025em;text-transform:uppercase}
+  .v6 .full{font-size:30px;line-height:.9}
+  .v6 .mono{font-size:18px}
+
+  /* 07 — Rubik Mono One (chunky mono brutalist) */
+  .v7 .full,.v7 .mono{font-family:'Rubik Mono One',monospace;font-weight:400;text-transform:uppercase}
+  .v7 .full{font-size:22px;line-height:1}
+  .v7 .mono{font-size:14px}
+
+  /* 08 — Major Mono Display (hairline mono, very brutalist-zine) */
+  .v8 .full,.v8 .mono{font-family:'Major Mono Display',monospace;font-weight:400;text-transform:lowercase;letter-spacing:.02em}
+  .v8 .full{font-size:24px;line-height:1.05}
+  .v8 .full .b{color:var(--accent)}
+  .v8 .mono{font-size:18px}
+
+  /* 09 — DM Mono (matches existing JetBrains-style nav, terminal vibe) */
+  .v9 .full,.v9 .mono{font-family:'DM Mono','JetBrains Mono',monospace;font-weight:500;text-transform:lowercase;letter-spacing:-.01em}
+  .v9 .full{font-size:22px;line-height:1.05}
+  .v9 .full::before{content:'> ';color:var(--accent);opacity:.7}
+  .v9 .mono{font-size:16px}
+  .v9 .mono::before{content:'> ';color:var(--accent);opacity:.7}
+
+  /* 10 — VT323 (terminal raw) */
+  .v10 .full,.v10 .mono{font-family:'VT323',monospace;font-weight:400;text-transform:uppercase}
+  .v10 .full{font-size:42px;line-height:.95;letter-spacing:.02em}
+  .v10 .mono{font-size:30px;border:none;padding:0}
+  .v10 .mono::after{content:'_';animation:bl 1s steps(2) infinite;color:var(--accent)}
+  @keyframes bl{50%{opacity:0}}
+
+  /* 11 — Zilla Slab (warm slab, matches cream) */
+  .v11 .full,.v11 .mono{font-family:'Zilla Slab',serif;font-weight:700;letter-spacing:-.01em;text-transform:uppercase}
+  .v11 .full{font-size:30px;line-height:.95}
+  .v11 .mono{font-size:18px}
+
+  /* 12 — Newsreader (book-like, sentence case) */
+  .v12 .full{font-family:'Newsreader',serif;font-size:38px;line-height:.95;font-weight:600;letter-spacing:-.02em}
+  .v12 .full em{font-style:italic;color:var(--accent);font-weight:400}
+  .v12 .mono{font-family:'Newsreader',serif;font-style:italic;font-size:22px;border:none;padding:0;color:var(--text-primary);font-weight:400}
+  .v12 .mono::after{content:'.';color:var(--accent)}
+
+  /* Two-tone option (works on most): primary + accent halves */
+  .twotone .b{color:var(--accent)}
+
+  /* Mini "in-context" preview strip */
+  .ctx{display:flex;align-items:center;gap:14px;margin-top:8px;padding:8px 12px;background:rgba(26,16,8,.04);border:1px solid var(--divider);border-radius:2px;flex-wrap:wrap}
+  .ctx-mono{flex-shrink:0}
+  .ctx-nav{display:flex;gap:6px;flex:1;justify-content:flex-end}
+  .ctx-nav span{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.14em;padding:3px 7px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="intro">Brand wordmark · 12 directions</div>
+  <h1 class="title">Strange Ramblings — type explorations</h1>
+  <p class="lede">Each row pairs the full lockup (used at hero / large title) with the small monogram <code>sr.</code> used in compact nav bars. Free fonts only (Google Fonts). Hover-test mentally: which feels right at 22px in the top-left of every page?</p>
+
+  <!-- 01 -->
+  <div class="row v1">
+    <div>
+      <div class="specimen-pair">
+        <div class="full">STRANGE<br>RAMBLINGS</div>
+        <div class="mono">SR</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:14px">SR</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">01 · Current</div><div class="meta-font">Archivo Black 900<br>uppercase, -.02em</div><div class="meta-tone">Brutalist · loud · what you have</div></div>
+  </div>
+
+  <!-- 02 -->
+  <div class="row v2">
+    <div>
+      <div class="specimen-pair">
+        <div class="full twotone">STRANGE<br><span class="b">RAMBLINGS</span></div>
+        <div class="mono">SR</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:14px">SR</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">02 · Syne</div><div class="meta-font">Syne 800<br>uppercase, -.01em</div><div class="meta-tone">Geometric with quirk · friendlier than Archivo</div></div>
+  </div>
+
+  <!-- 03 -->
+  <div class="row v3">
+    <div>
+      <div class="specimen-pair">
+        <div class="full">strange<br>ramblings<span style="color:var(--accent)">.</span></div>
+        <div class="mono">sr</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:14px">sr.</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">03 · Space Grotesque</div><div class="meta-font">700, lowercase<br>terminal-period accent</div><div class="meta-tone">Clean technical · indie devblog</div></div>
+  </div>
+
+  <!-- 04 -->
+  <div class="row v4">
+    <div>
+      <div class="specimen-pair">
+        <div class="full">Strange<em>ramblings</em></div>
+        <div class="mono">sr</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:18px">sr</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">04 · Fraunces display</div><div class="meta-font">900 + 400 italic<br>variable opsz 96</div><div class="meta-tone">Editorial · two voices in one mark</div></div>
+  </div>
+
+  <!-- 05 -->
+  <div class="row v5">
+    <div>
+      <div class="specimen-pair">
+        <div class="full"><span class="a">Strange</span><span class="b">Ramblings</span></div>
+        <div class="mono">sr</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:20px">sr.</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">05 · Instrument Serif</div><div class="meta-font">Roman + italic<br>orange italic line</div><div class="meta-tone">Refined · personal · written-by-a-human</div></div>
+  </div>
+
+  <!-- 06 -->
+  <div class="row v6">
+    <div>
+      <div class="specimen-pair">
+        <div class="full twotone">STRANGE<br><span class="b">RAMBLINGS</span></div>
+        <div class="mono">SR</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:14px">SR</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">06 · Bricolage Grotesque</div><div class="meta-font">800, uppercase<br>variable, soft edges</div><div class="meta-tone">Modern brutalist · less aggressive</div></div>
+  </div>
+
+  <!-- 07 -->
+  <div class="row v7">
+    <div>
+      <div class="specimen-pair">
+        <div class="full">STRANGE<br>RAMBLINGS</div>
+        <div class="mono">SR</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:11px">SR</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">07 · Rubik Mono One</div><div class="meta-font">Single weight<br>chunky monospaced</div><div class="meta-tone">Punk poster · loud · runs hot</div></div>
+  </div>
+
+  <!-- 08 -->
+  <div class="row v8">
+    <div>
+      <div class="specimen-pair">
+        <div class="full">strange<br><span class="b">ramblings</span></div>
+        <div class="mono">sr</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:14px">sr</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">08 · Major Mono Display</div><div class="meta-font">Hairline mono<br>lowercase</div><div class="meta-tone">Zine · architectural · airy</div></div>
+  </div>
+
+  <!-- 09 -->
+  <div class="row v9">
+    <div>
+      <div class="specimen-pair">
+        <div class="full">strange ramblings</div>
+        <div class="mono">sr</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:13px">> sr</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">09 · DM Mono · prompt</div><div class="meta-font">500, lowercase<br>caret prefix</div><div class="meta-tone">Terminal · matches your nav mono · honest</div></div>
+  </div>
+
+  <!-- 10 -->
+  <div class="row v10">
+    <div>
+      <div class="specimen-pair">
+        <div class="full">STRANGE<br>RAMBLINGS</div>
+        <div class="mono">SR</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:20px">SR</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">10 · VT323</div><div class="meta-font">Pixel terminal<br>blinking caret</div><div class="meta-tone">Retro CRT · biome-as-monitor metaphor</div></div>
+  </div>
+
+  <!-- 11 -->
+  <div class="row v11">
+    <div>
+      <div class="specimen-pair">
+        <div class="full twotone">STRANGE<br><span class="b">RAMBLINGS</span></div>
+        <div class="mono">SR</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:14px">SR</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">11 · Zilla Slab</div><div class="meta-font">700, uppercase<br>warm slab serif</div><div class="meta-tone">Mozilla-flavoured · readable · grown-up</div></div>
+  </div>
+
+  <!-- 12 -->
+  <div class="row v12">
+    <div>
+      <div class="specimen-pair">
+        <div class="full">Strange <em>ramblings</em></div>
+        <div class="mono">sr</div>
+      </div>
+      <div class="ctx"><div class="ctx-mono mono" style="font-size:20px">sr.</div><div class="ctx-nav"><span>WRITING</span><span>HEALTH</span><span>JKAI</span></div></div>
+    </div>
+    <div class="meta-col"><div class="meta-name">12 · Newsreader</div><div class="meta-font">600 + italic accent<br>book-style</div><div class="meta-tone">Personal essay · low-ceremony · "blog"</div></div>
+  </div>
+
+  <p style="margin-top:32px;font-size:13px;color:var(--text-secondary);line-height:1.6">
+    <strong>My read:</strong> 03 (Space Grotesque) and 09 (DM Mono prompt) feel most like a personal site for someone who builds LLM tooling — they're honest, work tiny, and the <code>sr.</code> dot reads as a punctuation mark, not a logo. 05 (Instrument Serif) and 12 (Newsreader) push toward "writer's site" if you want the blog to lead. 02 / 06 keep the brutalist DNA but ease the shouting.
+  </p>
+</div>
+</body></html>

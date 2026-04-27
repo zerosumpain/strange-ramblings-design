@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .card{padding:22px 24px;box-sizing:border-box}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .t{width:64px;height:64px;border:1px solid var(--card-border);display:flex;align-items:flex-end;justify-content:flex-start;padding:6px;box-sizing:border-box;font-family:var(--font-mono);font-size:8px;color:#fff;text-transform:uppercase;letter-spacing:.08em}
+</style></head>
+<body>
+<div class="card">
+  <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Accent tints — burnt orange #c4570a</div>
+  <div class="row">
+    <div class="t" style="background:rgba(196,87,10,.04);color:var(--text-muted);border-color:rgba(196,87,10,.2)">04</div>
+    <div class="t" style="background:rgba(196,87,10,.08);color:var(--text-primary);border-color:rgba(196,87,10,.2)">08</div>
+    <div class="t" style="background:rgba(196,87,10,.14);color:var(--text-primary);border-color:rgba(196,87,10,.2)">14</div>
+    <div class="t" style="background:rgba(196,87,10,.2);color:var(--text-primary)">20</div>
+    <div class="t" style="background:rgba(196,87,10,.25);color:var(--text-primary)">25</div>
+    <div class="t" style="background:rgba(196,87,10,.35)">35</div>
+    <div class="t" style="background:#c4570a">100</div>
+    <div class="t" style="background:#a84808">hover</div>
+  </div>
+</div>
+</body></html>

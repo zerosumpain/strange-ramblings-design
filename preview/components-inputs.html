@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .card{padding:22px 28px;box-sizing:border-box;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .field{display:flex;flex-direction:column;gap:6px;width:260px}
+  .field label{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--text-muted)}
+  .field input, .field textarea{font-family:var(--font-body);font-size:14px;padding:10px 12px;background:transparent;border:1px solid var(--card-border);border-radius:2px;color:var(--text-primary);outline:none}
+  .field input:focus{border-color:var(--accent)}
+  .field input.err{border-color:var(--accent);background:rgba(196,87,10,.04)}
+  .meta{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.12em}
+</style></head>
+<body>
+<div class="card">
+  <div class="field">
+    <label>Title</label>
+    <input type="text" value="Building with the biome" />
+    <div class="meta">Default</div>
+  </div>
+  <div class="field">
+    <label>URL slug</label>
+    <input type="text" value="biome" style="border-color:var(--accent)" />
+    <div class="meta">Focus · accent border</div>
+  </div>
+</div>
+</body></html>

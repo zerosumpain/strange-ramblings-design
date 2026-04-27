@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .card{padding:22px 28px;box-sizing:border-box;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  a{text-decoration:none}
+  .nav-link{font-family:var(--font-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--text-muted);position:relative;padding:6px 10px;display:inline-flex;align-items:baseline;gap:6px;border:1px solid transparent;border-radius:2px}
+  .nav-link[data-index]::before{content:attr(data-index);font-size:9px;letter-spacing:.05em;color:var(--text-ghost);font-weight:500}
+  .nav-link:hover{color:var(--text-primary);border-color:var(--card-border)}
+  .nav-link:hover::before{color:var(--accent)}
+  .active{color:#fff !important;background:var(--accent);border-color:var(--accent) !important}
+  .active::before{color:rgba(255,255,255,.65) !important}
+  .under{position:relative}
+  .under::after{content:'';position:absolute;bottom:-1px;left:10px;right:10px;height:2px;background:var(--accent);transform:scaleX(1);transform-origin:left}
+  .meta{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.12em;margin-top:6px}
+</style></head>
+<body>
+<div class="card">
+  <div><a class="nav-link" data-index="01">WRITING</a><div class="meta">Default</div></div>
+  <div><a class="nav-link under" data-index="02">HEALTH</a><div class="meta">Hover</div></div>
+  <div><a class="nav-link active" data-index="03">JKAI</a><div class="meta">Active</div></div>
+</div>
+</body></html>

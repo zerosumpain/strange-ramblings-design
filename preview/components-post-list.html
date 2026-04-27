@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .wrap{padding:18px 24px;box-sizing:border-box}
+  .row{display:block;padding:14px 8px;border-top:1px solid var(--divider)}
+  .row:last-of-type{border-bottom:1px solid var(--divider)}
+  .row.hover{background:rgba(196,87,10,.04)}
+  .row .title{font-size:15px;font-weight:500;color:var(--text-primary)}
+  .row.hover .title{color:var(--accent)}
+  .inner{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .date{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-muted)}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="row">
+    <div class="inner">
+      <span class="title">Building things with the biome</span>
+      <span class="date">20 APR</span>
+    </div>
+  </div>
+  <div class="row hover">
+    <div class="inner">
+      <span class="title">A living canvas — hover state</span>
+      <span class="date">17 APR</span>
+    </div>
+  </div>
+  <div class="row">
+    <div class="inner">
+      <span class="title">Why I stopped using greys</span>
+      <span class="date">14 APR</span>
+    </div>
+  </div>
+</div>
+</body></html>

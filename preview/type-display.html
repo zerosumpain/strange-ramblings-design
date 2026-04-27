@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .card{padding:28px 32px;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:end}
+  .display{font-family:var(--font-display);font-weight:900;font-size:120px;text-transform:uppercase;letter-spacing:-.03em;line-height:.88;color:var(--text-primary)}
+  .brand-line{font-family:var(--font-brand);font-weight:500;font-size:36px;text-transform:lowercase;letter-spacing:-.01em;line-height:1;color:var(--text-primary);display:inline-flex;align-items:baseline;gap:.45ch}
+  .brand-line::before{content:'>';color:var(--accent);opacity:.7}
+  .meta{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--text-muted);margin-top:14px;line-height:1.6}
+  .col{min-width:0}
+</style></head>
+<body>
+<div class="card">
+  <div class="col">
+    <div class="display">120<br>BPM</div>
+    <div class="meta">Display · Archivo Black 900<br>Hero numerals, page titles · -0.03em · LH 0.88</div>
+  </div>
+  <div class="col">
+    <div class="brand-line">strange ramblings</div>
+    <div class="meta">Brand mark · DM Mono 500<br>Lowercase prompt with orange &gt; · LH 1</div>
+  </div>
+</div>
+</body></html>

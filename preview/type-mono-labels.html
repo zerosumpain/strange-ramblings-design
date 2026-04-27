@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .card{padding:22px 28px;box-sizing:border-box;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  .meta{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted);margin-top:6px}
+</style></head>
+<body>
+<div class="card">
+  <div>
+    <div class="label">THE BIOME</div>
+    <div class="meta">.label · JetBrains Mono 500 · 11px · tracking .15em</div>
+  </div>
+  <div>
+    <div style="font-family:var(--font-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--text-muted)">01 &nbsp; WRITING</div>
+    <div class="meta">.nav-link · 12px · tracking .14em</div>
+  </div>
+  <div>
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-primary)">120 BPM&ensp;/&ensp;12°C&ensp;/&ensp;CLEAR</div>
+    <div class="meta">metadata chip · ensp-slash separator</div>
+  </div>
+</div>
+</body></html>

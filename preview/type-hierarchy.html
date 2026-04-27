@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .card{padding:22px 28px;box-sizing:border-box}
+  .row{display:flex;align-items:center;gap:20px;margin-bottom:8px}
+  .meta{font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--text-muted)}
+</style></head>
+<body>
+<div class="card">
+  <div class="row"><div class="h1">WRITING</div><div class="meta">h1 · 64px</div></div>
+  <div class="row"><div class="h2">PROJECTS</div><div class="meta">h2 · 32px</div></div>
+  <div class="row"><div class="h3">PULSE</div><div class="meta">h3 · 20px · section callout</div></div>
+  <div class="row"><div style="font-family:var(--font-body);font-size:16px">Body text is DM Sans at 16px with 1.55 line-height.</div><div class="meta">body · 16px</div></div>
+</div>
+</body></html>

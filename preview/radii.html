@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0;background:var(--bg);font-family:var(--font-body);color:var(--text-primary)}
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;background-image:var(--grain);opacity:.4;z-index:100}
+  .card{padding:22px 28px;box-sizing:border-box;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .demo{background:var(--card-bg);border:2px solid var(--card-border);padding:14px 18px;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+  .meta{font-family:var(--font-mono);font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.12em;margin-top:6px;text-align:center}
+</style></head>
+<body>
+<div class="card">
+  <div>
+    <div class="demo" style="border-radius:0">SQUARE · 0</div>
+    <div class="meta">Cards · buttons</div>
+  </div>
+  <div>
+    <div class="demo" style="border-radius:2px">TAB · 2PX</div>
+    <div class="meta">Nav links</div>
+  </div>
+  <div>
+    <div class="demo" style="border-radius:4px">THUMB · 4PX</div>
+    <div class="meta">Blog images</div>
+  </div>
+  <div>
+    <div class="demo" style="border-radius:100px;background:rgba(196,87,10,.08);border-color:rgba(196,87,10,.2);color:var(--accent)">LIVE · 100PX</div>
+    <div class="meta">Capsules · pills</div>
+  </div>
+</div>
+</body></html>
