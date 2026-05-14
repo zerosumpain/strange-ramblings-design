@@ -1,0 +1,289 @@
+# Strange Ramblings — warm-brutalist reskin of the Hermes dashboard.
+#
+# Mirrors the SR design system (~/strange-ramblings-design/colors_and_type.css):
+#   - Warm cream canvas, deep-coffee text, single burnt-orange accent.
+#   - DM Mono brand prompt, Archivo Black display, DM Sans body, JetBrains Mono code.
+#   - Sharp 2px corners, hairline rules, 2px-bordered cards, subtle SVG grain.
+#
+# Hot-reload: Hermes scans this directory on every GET /api/dashboard/themes,
+# so a hard refresh in the dashboard picks it up — no service restart needed.
+
+name: strange-ramblings
+label: Strange Ramblings
+description: Warm-brutalist cream-and-coffee palette with burnt-orange accent
+
+# 3-layer palette. Hermes derives card / muted / border via
+# color-mix(midground 4..15%, background) — flipping bg=cream / mid=coffee
+# produces SR-matching surfaces without per-token overrides.
+palette:
+  background: { hex: "#ede4d4", alpha: 1 }   # --bg (cream canvas)
+  midground:  { hex: "#1a1008", alpha: 1 }   # --text-primary (deep coffee)
+  foreground: { hex: "#c4570a", alpha: 0 }   # --accent (alpha 0 — drives ring tint only)
+  warmGlow: "rgba(0, 0, 0, 0)"               # Kill the corner vignette — flat canvas
+  noiseOpacity: 0                             # Kill the DS noise layer (z-[101])
+
+typography:
+  fontSans: '"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+  fontMono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace'
+  fontDisplay: '"Archivo Black", Impact, "Helvetica Neue", sans-serif'
+  fontUrl: "https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+  baseSize: "16px"
+  lineHeight: "1.55"
+  letterSpacing: "0"
+
+layout:
+  radius: "2px"        # SR --radius-sharp
+  density: comfortable
+
+# Override the points where the auto-cascade still feels "Hermes Teal":
+# pin primary/ring to the SR accent, and warm the destructive (no cool reds).
+colorOverrides:
+  primary: "#c4570a"
+  primaryForeground: "#ffffff"
+  ring: "#c4570a"
+  destructive: "#a84808"
+  destructiveForeground: "#ffffff"
+  success: "#3d2e1a"
+  warning: "#c4570a"
+
+assets:
+  # 24x24 `sr.` monogram in DM Mono, deep-coffee with orange '>' prefix.
+  logo: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 24'%3E%3Cstyle%3Etext%7Bfont:500 18px 'DM Mono',ui-monospace,monospace%7D%3C/style%3E%3Ctext x='2' y='18' fill='%23c4570a'%3E%3E%3C/text%3E%3Ctext x='18' y='18' fill='%231a1008'%3Esr.%3C/text%3E%3C/svg%3E"
+
+customCSS: |
+  /* --- SR design tokens (mirror src/app.css on strangeramblings.com) --- */
+  :root {
+    --sr-bg: #ede4d4;
+    --sr-text-primary: #1a1008;
+    --sr-text-muted: rgba(26, 16, 8, 0.65);
+    --sr-text-ghost: rgba(26, 16, 8, 0.45);
+    --sr-accent: #c4570a;
+    --sr-accent-hover: #a84808;
+    --sr-accent-tint-08: rgba(196, 87, 10, 0.08);
+    --sr-accent-tint-20: rgba(196, 87, 10, 0.20);
+    --sr-divider: rgba(26, 16, 8, 0.08);
+    --sr-card-border: rgba(26, 16, 8, 0.18);
+  }
+
+  /* Kill the Nous DS Backdrop wallpaper image. The component renders
+     <img class="theme-default-filler" src="/ds-assets/filler-bg0.jpg">
+     in the z-[2] layer; hiding the img leaves a flat warm-cream canvas.
+     The DS noise + warm-glow vignette are zeroed via the palette block
+     (noiseOpacity: 0, warmGlow: rgba(0,0,0,0)) so this is the only
+     remaining bg layer to suppress. */
+  .theme-default-filler {
+    display: none !important;
+  }
+
+  /* --- FONT OVERRIDES — Nous DS hardcodes `.font-mondwest` and
+         `.font-expanded` Tailwind utility classes on most chrome, which
+         beat our `--theme-font-*` cascade. Replace them with SR fonts
+         everywhere; the @import font-face from `fontUrl` is already on
+         the page so these names resolve. ----------------------------- */
+
+  /* SR body font. DM Sans for any element the DS labeled "mondwest" (its
+     expanded sans). Keep the system fallback so unloaded weights look OK. */
+  .font-mondwest,
+  [class*="font-mondwest"] {
+    font-family: "DM Sans", system-ui, sans-serif !important;
+  }
+
+  /* SR display font. Archivo Black for `.font-expanded` (DS's bold display)
+     and any heading not already overridden. */
+  .font-expanded,
+  [class*="font-expanded"] {
+    font-family: "Archivo Black", Impact, sans-serif !important;
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  /* SR nav labels — JetBrains Mono uppercase, the .sr-nav-link signature.
+     The dashboard sidebar links use `font-mondwest` + tracking utilities;
+     swap to mono so they look like /jkai nav, not DS nav. */
+  aside nav a,
+  aside a[href],
+  aside [role="link"] {
+    font-family: "JetBrains Mono", ui-monospace, monospace !important;
+    font-size: 11px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.14em !important;
+    font-weight: 500;
+  }
+
+  /* SR brand wordmark — `>hermes agent` in DM Mono prompt-style.
+     The shell renders the brand as a <span class="font-sans font-bold ...
+     text-midground"> inside aside; its computed font is the DS "Collapse"
+     face. We target the span directly + its container for the `>` prefix. */
+  aside span.text-midground[class*="font-sans"][class*="font-bold"],
+  aside span[class*="tracking-[0.0525rem]"] {
+    font-family: "DM Mono", ui-monospace, monospace !important;
+    font-weight: 500 !important;
+    text-transform: lowercase !important;
+    letter-spacing: -0.01em !important;
+    font-size: 16px !important;
+    color: var(--sr-text-primary) !important;
+  }
+  /* Insert the orange `>` glyph before the brand text. */
+  aside span.text-midground[class*="font-sans"][class*="font-bold"]::before,
+  aside span[class*="tracking-[0.0525rem]"]::before {
+    content: '> ';
+    color: var(--sr-accent);
+    opacity: 0.7;
+    font-family: "DM Mono", ui-monospace, monospace;
+    font-weight: 500;
+  }
+  /* Re-introduce a space between "hermes" and "agent" (the DS template
+     joins them with no whitespace). The brand sits in a flex container,
+     so a CSS pseudo-element on the second word is the cleanest fix. */
+  aside div.flex.items-center > span[class*="font-sans"] {
+    word-spacing: 0.25ch;
+  }
+
+  /* The Hermes "Collapse" display font sometimes appears on standalone
+     metric numerals (Analytics totals). Force it to Archivo Black so the
+     hero numbers read brutalist. */
+  *[style*="font-family"][style*="Collapse"],
+  [class*="font-collapse"] {
+    font-family: "Archivo Black", Impact, sans-serif !important;
+  }
+
+  /* --- Text selection --- */
+  ::selection {
+    background: rgba(196, 87, 10, 0.25);
+    color: var(--sr-text-primary);
+  }
+
+  /* --- Display headings: Archivo Black, uppercase, brutalist letter-spacing.
+         Skip sizing on the small in-shell h1 in the sidebar (it's a title
+         row, not a hero). Page-hero headings live in <main> as h2 or
+         elements tagged `font-expanded`. --- */
+  main h1, main h2, main h3, main .display, .display {
+    font-family: var(--theme-font-display) !important;
+    font-weight: 900 !important;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  main h1 { font-size: 48px; }
+  main h2 { font-size: 28px; }
+  main h3 { font-size: 18px; }
+
+  /* Hermes shell page-titles live in PageHeaderProvider — they render as
+     elements with `font-expanded` + tracking utilities. Promote them to
+     proper hero scale. */
+  main [class*="font-expanded"],
+  header [class*="font-expanded"] {
+    font-size: 32px !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1 !important;
+  }
+
+  /* --- Mono uppercase labels (nav, kbd, small caps) --- */
+  kbd,
+  [class*="text-xs"]:not(input):not(textarea),
+  [class*="uppercase"] {
+    letter-spacing: 0.15em;
+  }
+
+  /* --- Brand wordmark — orange ">" prefix on the dashboard title.
+         Hermes shell uses .blend-lighter on the logo container; we tint via
+         a generated prefix on the visible nav title text. --- */
+  [class*="logo" i] img[alt],
+  [class*="title" i] img[alt] {
+    filter: none;
+  }
+
+  /* --- Cards: 2px solid border, faint warm wash, sharp corners --- */
+  [class*="bg-card"],
+  [data-slot="card"],
+  .card {
+    border: 2px solid var(--sr-card-border) !important;
+    border-radius: 2px !important;
+    background: rgba(26, 16, 8, 0.04) !important;
+  }
+
+  /* --- Hairline dividers --- */
+  hr,
+  [role="separator"],
+  [class*="border-border"] {
+    border-color: var(--sr-divider) !important;
+  }
+
+  /* --- Buttons: sharp, accent press --- */
+  button,
+  [role="button"],
+  a[class*="button"] {
+    border-radius: 2px !important;
+  }
+  button[class*="primary"]:hover,
+  button[data-variant="primary"]:hover {
+    background: var(--sr-accent-hover) !important;
+  }
+
+  /* --- Inputs: SR .nm-text-input vibe (hairline, sharp) --- */
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    border-radius: 2px !important;
+    border: 1px solid var(--sr-card-border) !important;
+    background: rgba(26, 16, 8, 0.03) !important;
+  }
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--sr-accent) !important;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(196, 87, 10, 0.15);
+  }
+
+  /* --- Nav links: when 'active', SR fills with accent + white text --- */
+  a[aria-current="page"],
+  a[data-state="active"],
+  [role="tab"][data-state="active"] {
+    color: #ffffff !important;
+    background: var(--sr-accent) !important;
+    border-color: var(--sr-accent) !important;
+  }
+
+  /* --- Sidebar status strip / footer chrome: cream wash instead of glass --- */
+  [class*="sidebar" i] {
+    background: var(--sr-bg) !important;
+    border-right-color: var(--sr-divider) !important;
+  }
+
+  /* --- Backdrop: kill the Hermes warm-glow halo; rely on grain only --- */
+  [class*="backdrop" i] [class*="glow" i],
+  [class*="vignette" i] {
+    opacity: 0 !important;
+  }
+
+  /* --- Code blocks: invert (SR --code-bg/--code-text) --- */
+  pre, code {
+    font-family: var(--theme-font-mono);
+  }
+  pre {
+    background: #1a1008 !important;
+    color: #ede4d4 !important;
+    border: 1px solid rgba(26, 16, 8, 0.3) !important;
+    border-radius: 2px !important;
+  }
+
+  /* --- xterm.js terminal (Chat tab) — keep its dark theme; just sharpen radius --- */
+  .xterm,
+  .xterm-viewport {
+    border-radius: 2px !important;
+  }
+
+# Per-bucket chrome overrides — these emit
+# `--component-<bucket>-<prop>` CSS vars consumed by shell components.
+componentStyles:
+  card:
+    borderWidth: "2px"
+    borderRadius: "2px"
+  header:
+    borderBottom: "1px solid rgba(26, 16, 8, 0.08)"
+  sidebar:
+    borderRight: "1px solid rgba(26, 16, 8, 0.08)"
+  badge:
+    borderRadius: "2px"
