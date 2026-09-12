@@ -1,0 +1,29 @@
+{
+  "name": "strange-ramblings-design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Strange Ramblings design system — warm-brutalist brand tokens and React UI kits.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-css.mjs"
+  },
+  "devDependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@types/react": "^18.3.12"
+  },
+  "main": "index.js",
+  "module": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./dist/styles.css",
+    "./tokens": "./colors_and_type.css"
+  },
+  "files": [
+    "index.js",
+    "ui_kits",
+    "colors_and_type.css",
+    "assets",
+    "dist"
+  ]
+}

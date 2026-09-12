@@ -3,7 +3,7 @@
  */
 const { useState, useRef, useEffect } = React;
 
-function JkaiHeader({ metrics, activeSection = 'chat', onSection }) {
+export function JkaiHeader({ metrics, activeSection = 'chat', onSection }) {
   const items = [
     { key: 'home', label: 'Home' },
     { key: 'chat', label: 'Chat' },
@@ -39,7 +39,7 @@ function JkaiHeader({ metrics, activeSection = 'chat', onSection }) {
   );
 }
 
-function ConversationSidebar({ conversations, activeId, onSelect, onNew, onDelete }) {
+export function ConversationSidebar({ conversations, activeId, onSelect, onNew, onDelete }) {
   return (
     <aside className="jk-sidebar">
       <div className="jk-sidebar-head">
@@ -71,7 +71,7 @@ function ConversationSidebar({ conversations, activeId, onSelect, onNew, onDelet
   );
 }
 
-function Message({ role, content, model }) {
+export function Message({ role, content, model }) {
   return (
     <div className={`jk-msg jk-msg-${role}`}>
       <div className="jk-msg-meta">
@@ -83,7 +83,7 @@ function Message({ role, content, model }) {
   );
 }
 
-function ModelPicker({ model, onChange }) {
+export function ModelPicker({ model, onChange }) {
   const models = ['glm-4-flash', 'claude-haiku-4-5', 'gpt-5-mini', 'openrouter/auto'];
   const [open, setOpen] = useState(false);
   return (
@@ -105,7 +105,7 @@ function ModelPicker({ model, onChange }) {
   );
 }
 
-function Composer({ onSend, model, onModelChange }) {
+export function Composer({ onSend, model, onModelChange }) {
   const [value, setValue] = useState('');
   const ta = useRef(null);
 
@@ -148,7 +148,7 @@ function Composer({ onSend, model, onModelChange }) {
   );
 }
 
-function ChatArea({ conversation, messages, onSendMessage, model, onModelChange }) {
+export function ChatArea({ conversation, messages, onSendMessage, model, onModelChange }) {
   const scrollRef = useRef(null);
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;

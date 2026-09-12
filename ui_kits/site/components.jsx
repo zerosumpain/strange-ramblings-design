@@ -1,7 +1,7 @@
 /* globals React */
 const { useState } = React;
 
-function SiteNav({ active = 'writing', variant = 'compact' }) {
+export function SiteNav({ active = 'writing', variant = 'compact' }) {
   const items = [
     { key: 'home', label: 'Home', href: '#' },
     { key: 'projects', label: 'Projects', href: '#' },
@@ -30,7 +30,7 @@ function SiteNav({ active = 'writing', variant = 'compact' }) {
   );
 }
 
-function PageHeader({ title }) {
+export function PageHeader({ title }) {
   return (
     <header className="sr-site-nav-bar">
       <h1 className="sr-page-title">{title}</h1>
@@ -39,7 +39,7 @@ function PageHeader({ title }) {
   );
 }
 
-function LiveBanner() {
+export function LiveBanner() {
   return (
     <a href="#" className="sr-live-banner">
       <span className="sr-live-dot"></span>
@@ -57,7 +57,7 @@ function LiveBanner() {
   );
 }
 
-function HeroVitals({ pulse = 78, temp = 12, steps = 8243, condition = 'CLEAR' }) {
+export function HeroVitals({ pulse = 78, temp = 12, steps = 8243, condition = 'CLEAR' }) {
   return (
     <div className="sr-hero-grid">
       <div className="sr-vitals">
@@ -75,7 +75,7 @@ function HeroVitals({ pulse = 78, temp = 12, steps = 8243, condition = 'CLEAR' }
   );
 }
 
-function BiomeCallouts() {
+export function BiomeCallouts() {
   const items = [
     { title: 'PULSE', body: 'When my heart rate rises, the particles quicken. Each beat pulses through the field.' },
     { title: 'WEATHER', body: "When it rains outside, it rains here too. Wind direction and speed drive particle drift." },
@@ -93,7 +93,7 @@ function BiomeCallouts() {
   );
 }
 
-function PostList({ posts }) {
+export function PostList({ posts }) {
   return (
     <div className="sr-post-list">
       {posts.map((p, i) => (
@@ -107,7 +107,7 @@ function PostList({ posts }) {
   );
 }
 
-function BiomeToggle({ on, onToggle }) {
+export function BiomeToggle({ on, onToggle }) {
   return (
     <button className="sr-biome-toggle" onClick={onToggle}>
       <span>BIOME {on ? 'ON' : 'OFF'}</span>
@@ -116,7 +116,7 @@ function BiomeToggle({ on, onToggle }) {
   );
 }
 
-function Footer() {
+export function Footer() {
   return (
     <footer className="sr-footer">
       <p className="sr-footer-mark">strange ramblings</p>
@@ -131,7 +131,7 @@ function Footer() {
 }
 
 /* Simple CSS-only biome — radial gradient + drifting particles (no three) */
-function BiomeBg({ on }) {
+export function BiomeBg({ on }) {
   if (!on) return null;
   const dots = Array.from({ length: 40 }, (_, i) => {
     const style = {

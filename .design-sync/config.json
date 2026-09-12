@@ -1,0 +1,63 @@
+{
+  "pkg": "strange-ramblings-design",
+  "globalName": "SR",
+  "shape": "package",
+  "buildCmd": "npm run build",
+  "srcDir": "ui_kits",
+  "cssEntry": "dist/styles.css",
+  "guidelinesGlob": [
+    "README.md",
+    "ui_kits/*/README.md"
+  ],
+  "componentSrcMap": {
+    "SiteNav": "ui_kits/site/components.jsx",
+    "PageHeader": "ui_kits/site/components.jsx",
+    "LiveBanner": "ui_kits/site/components.jsx",
+    "HeroVitals": "ui_kits/site/components.jsx",
+    "BiomeCallouts": "ui_kits/site/components.jsx",
+    "PostList": "ui_kits/site/components.jsx",
+    "BiomeToggle": "ui_kits/site/components.jsx",
+    "Footer": "ui_kits/site/components.jsx",
+    "BiomeBg": "ui_kits/site/components.jsx",
+    "JkaiHeader": "ui_kits/jkai/components.jsx",
+    "ConversationSidebar": "ui_kits/jkai/components.jsx",
+    "ChatArea": "ui_kits/jkai/components.jsx",
+    "Message": "ui_kits/jkai/components.jsx",
+    "Composer": "ui_kits/jkai/components.jsx",
+    "ModelPicker": "ui_kits/jkai/components.jsx"
+  },
+  "dtsPropsFor": {
+    "SiteNav": "  /** Nav item to mark as the current page. */\n  active?: 'home' | 'projects' | 'writing' | 'health' | 'live' | 'jkai' | '';\n  /** 'hero' shows the full 'strange ramblings' wordmark and the Home link; 'compact' shows the 'sr' monogram. */\n  variant?: 'compact' | 'hero';",
+    "PageHeader": "  /** Page title, rendered lowercase in the display face. */\n  title: string;",
+    "LiveBanner": "  /** Takes no props. */",
+    "HeroVitals": "  /** Heart rate in BPM — the hero numeral. */\n  pulse?: number;\n  /** Ambient temperature in °C. */\n  temp?: number;\n  /** Step count for the day. */\n  steps?: number;\n  /** Weather condition label, uppercase (e.g. 'CLEAR'). */\n  condition?: string;",
+    "BiomeCallouts": "  /** Takes no props. */",
+    "PostList": "  /** Posts, newest first. */\n  posts: Array<{\n    title: string;\n    /** Short date label, e.g. '20 APR'. */\n    date: string;\n  }>;",
+    "BiomeToggle": "  /** Whether the biome background is currently on. */\n  on: boolean;\n  onToggle: () => void;",
+    "Footer": "  /** Takes no props. */",
+    "BiomeBg": "  /** Renders nothing when false. */\n  on: boolean;",
+    "JkaiHeader": "  /** Counters shown in the header strip. */\n  metrics: {\n    conversations: number;\n    messages: number;\n    /** Spend in USD; rendered to 2dp. */\n    spend: number;\n  };\n  activeSection?: 'home' | 'chat' | 'intel' | 'builds' | 'prompts' | 'workflows' | 'channels';\n  onSection?: (key: string) => void;",
+    "ConversationSidebar": "  conversations: Array<{\n    id: string;\n    title: string;\n    /** Model id, e.g. 'claude-haiku-4-5'. */\n    model: string;\n    messageCount: number;\n    source?: 'web' | 'whatsapp';\n  }>;\n  /** id of the selected conversation. */\n  activeId?: string;\n  onSelect: (id: string) => void;\n  onNew: () => void;\n  onDelete?: (id: string) => void;",
+    "Message": "  role: 'user' | 'assistant';\n  /** Message body. Newlines are preserved. */\n  content: React.ReactNode;\n  /** Model id, shown next to the role on assistant messages. */\n  model?: string;",
+    "ModelPicker": "  /** Currently selected model id. */\n  model: string;\n  onChange: (model: string) => void;",
+    "Composer": "  /** Called with the trimmed message text on Enter or Send. */\n  onSend: (text: string) => void;\n  model: string;\n  onModelChange: (model: string) => void;",
+    "ChatArea": "  /** The open conversation, or null/undefined for the empty state. */\n  conversation?: {\n    title: string;\n    model: string;\n    source?: string;\n  } | null;\n  messages: Array<{\n    role: 'user' | 'assistant';\n    content: React.ReactNode;\n    model?: string;\n  }>;\n  onSendMessage: (text: string) => void;\n  model: string;\n  onModelChange: (model: string) => void;"
+  },
+  "overrides": {
+    "SiteNav": {
+      "cardMode": "column"
+    },
+    "HeroVitals": {
+      "cardMode": "column"
+    },
+    "JkaiHeader": {
+      "cardMode": "column"
+    },
+    "BiomeToggle": {
+      "cardMode": "single",
+      "primaryStory": "On"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md",
+  "projectId": "59ba00e9-9cf1-4f2f-9630-75ba2c748bd2"
+}
